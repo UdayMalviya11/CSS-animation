@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="title">CSS Animation Showcase</h1>
+            <p class="subtitle">Smooth, Aesthetic, and Interactive</p>
+        </header>
+
+        <!-- Navigation Cards -->
+        <section class="nav-section">
+            <div class="nav-card" data-animation="slide-up">
+                <div class="card-icon">🎨</div>
+                <h3>Design</h3>
+                <p>Beautiful animations for modern interfaces</p>
+            </div>
+            <div class="nav-card" data-animation="slide-up">
+                <div class="card-icon">⚡</div>
+                <h3>Performance</h3>
+                <p>Smooth 60fps animations optimized for UX</p>
+            </div>
+            <div class="nav-card" data-animation="slide-up">
+                <div class="card-icon">🎯</div>
+                <h3>Interaction</h3>
+                <p>Engaging hover and click effects</p>
+            </div>
+        </section>
+
+        <!-- Interactive Elements Section -->
+        <section class="interactive-section">
+            <h2 class="section-title">Interactive Elements</h2>
+            
+            <!-- Button Collection -->
+            <div class="button-collection">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-outline">Outline Button</button>
+                <button class="btn btn-gradient">Gradient Button</button>
+            </div>
+
+            <!-- Card Collection -->
+            <div class="card-collection">
+                <div class="feature-card">
+                    <div class="card-header">
+                        <div class="card-icon-large">🌟</div>
+                        <h4>Stellar Design</h4>
+                    </div>
+                    <p>Experience smooth animations that enhance user interaction and create delightful moments.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Animation</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-header">
+                        <div class="card-icon-large">🚀</div>
+                        <h4>Lightning Fast</h4>
+                    </div>
+                    <p>Optimized CSS animations that run at 60fps for the smoothest possible experience.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Performance</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-header">
+                        <div class="card-icon-large">💫</div>
+                        <h4>Interactive Magic</h4>
+                    </div>
+                    <p>Hover effects, click animations, and smooth transitions that respond to user actions.</p>
+                    <div class="card-footer">
+                        <span class="card-tag">Interaction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Showcase -->
+        <section class="showcase-section">
+            <h2 class="section-title">Animation Showcase</h2>
+            
+            <div class="showcase-grid">
+                <div class="showcase-item">
+                    <div class="showcase-content">
+                        <h4>Bounce Effect</h4>
+                        <div class="bounce-demo">
+                            <div class="bounce-ball"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-item">
+                    <div class="showcase-content">
+                        <h4>Pulse Animation</h4>
+                        <div class="pulse-demo">
+                            <div class="pulse-circle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-item">
+                    <div class="showcase-content">
+                        <h4>Rotate & Scale</h4>
+                        <div class="rotate-demo">
+                            <div class="rotate-square"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-item">
+                    <div class="showcase-content">
+                        <h4>Fade In/Out</h4>
+                        <div class="fade-demo">
+                            <div class="fade-element">Fade Me!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive JavaScript for enhanced UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('[data-animation]').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Add click effects to buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
